@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+        Prediction Result
+    </title>
+
+    <link rel="stylesheet"
+    href="{{ url_for(
+    'static',
+    filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="result-card">
+
+        <h1 class="result-title">
+            Prediction Result
+        </h1>
+
+        <h2 class="prediction-result">
+            {{ prediction }}
+        </h2>
+
+        <div class="result-info">
+
+            <p>
+                Confidence Score:
+                <strong>
+                    {{ confidence }}%
+                </strong>
+            </p>
+
+            <p>
+                Risk Level:
+
+                <strong class=
+                "{% if risk ==
+                'High Risk' %}
+                high-risk
+                {% else %}
+                low-risk
+                {% endif %}">
+
+                {{ risk }}
+
+                </strong>
+            </p>
+
+        </div>
+
+        <a href="/"
+        class="back-btn">
+
+            Predict Again
+
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

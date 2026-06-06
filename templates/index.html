@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        HR Absenteeism Dashboard
+    </title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static',
+    filename='style.css') }}">
+
+    <link href=
+"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <div class="dashboard-card">
+
+        <h1 class="title">
+            HR Absenteeism Prediction
+        </h1>
+
+        <p class="subtitle">
+            Employee Attendance Analytics
+        </p>
+
+        <form action="/predict"
+              method="POST">
+
+            <div class="row">
+
+                <!-- Age -->
+                <div class="col-md-6">
+
+                    <label>
+                        Age
+                    </label>
+
+                    <input
+                        type="number"
+                        name="age"
+                        min="18"
+                        max="65"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <!-- Department -->
+                <div class="col-md-6">
+
+                    <label>
+                        Department
+                    </label>
+
+                    <select
+                        name="department"
+                        class="form-control"
+                        required>
+
+                        <option value="0">
+                            Operations
+                        </option>
+
+                        <option value="1">
+                            Management
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Job Role -->
+                <div class="col-md-6">
+
+                    <label>
+                        Job Role
+                    </label>
+
+                    <select
+                        name="job_role"
+                        class="form-control"
+                        required>
+
+                        <option value="0">
+                            Junior Staff
+                        </option>
+
+                        <option value="1">
+                            Senior Staff
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Years at Company -->
+                <div class="col-md-6">
+
+                    <label>
+                        Years at Company
+                    </label>
+
+                    <input
+                        type="number"
+                        name="years_company"
+                        min="0"
+                        max="40"
+                        step="1"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <!-- Monthly Income -->
+                <div class="col-md-6">
+
+                    <label>
+                        Monthly Income
+                    </label>
+
+                    <input
+                        type="number"
+                        name="income"
+                        min="1000"
+                        max="600000"
+                        step="100"
+                        placeholder="1000 - 600000"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <!-- Distance -->
+                <div class="col-md-6">
+
+                    <label>
+                        Distance From Home
+                    </label>
+
+                    <input
+                        type="number"
+                        name="distance"
+                        min="0"
+                        max="100"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <!-- Satisfaction -->
+                <div class="col-md-6">
+
+                    <label>
+                        Work Environment Satisfaction
+                    </label>
+
+                    <select
+                        name="satisfaction"
+                        class="form-control"
+                        required>
+
+                        <option value="0">
+                            Low
+                        </option>
+
+                        <option value="1">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Health -->
+                <div class="col-md-6">
+
+                    <label>
+                        Health Condition
+                    </label>
+
+                    <select
+                        name="health"
+                        class="form-control"
+                        required>
+
+                        <option value="0">
+                            Good
+                        </option>
+
+                        <option value="1">
+                            Poor
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Previous Absence -->
+                <div class="col-md-12">
+
+                    <label>
+                        Previous Absence Count
+                    </label>
+
+                    <input
+                        type="number"
+                        name="previous_absence"
+                        min="0"
+                        max="100"
+                        step="1"
+                        class="form-control"
+                        required>
+
+                </div>
+
+            </div>
+
+            <button type="submit"
+                    class="predict-btn">
+
+                Predict Absenteeism
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
